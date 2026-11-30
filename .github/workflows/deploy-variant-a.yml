@@ -25,6 +25,9 @@ jobs:
       - name: Build Variant A
         working-directory: variant-a-static
         run: node src/build.mjs
+      - name: Base-pad voor GitHub Pages (project-site draait onder een subpad)
+        working-directory: variant-a-static/dist
+        run: find . -name '*.html' -exec sed -i 's|href="/|href="/pasmit-tijdlijn-site/|g; s|src="/|src="/pasmit-tijdlijn-site/|g' {} +
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
