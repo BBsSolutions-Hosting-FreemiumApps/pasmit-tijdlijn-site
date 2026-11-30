@@ -1,0 +1,16 @@
+{
+  "name": "variant-c-astro",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Variant C2 (Astro, static output) — STANDBY. Bouwt alle pagina's bij build-tijd uit basis-0/content/pages.json (enige contentbron). Geen client-side JS.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "test": "node --test \"test/*.test.mjs\"",
+    "verify": "npm run build && npm test"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  }
+}

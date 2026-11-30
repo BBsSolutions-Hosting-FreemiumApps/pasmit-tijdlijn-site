@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import { pages } from '../lib/content.mjs';
+
+// Alle routes komen uit basis-0/content/pages.json — geen content in .astro-bestanden.
+export function getStaticPaths() {
+  return pages.map((page) => {
+    if (typeof page.slug !== 'string' || !page.slug.startsWith('/') || page.slug.startsWith('//'))
+      throw new Error(`onveilige page.slug "${String(page.slug)}" in pages.json`);
+    return {
+      params: { slug: page.slug === '/' ? undefined : page.slug.slice(1) },
+      props: { page },
+    };
+  });
+}
+
+const { page } = Astro.props;
+---
+<Layout title={page.title} description={page.description}>
+  {page.sections.map((section) => <Section section={section} />)}
+</Layout>

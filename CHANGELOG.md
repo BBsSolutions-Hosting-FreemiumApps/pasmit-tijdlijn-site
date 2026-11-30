@@ -38,3 +38,19 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A (Statisch / SSG) — bronwijziging (renderer, thema, assets, server en tests in dezelfde commit; lokaal volledig groen: validate-content, tokens `--check`, validate-governance, ajv-schema, volledige testsuite, build-smoke en serve-smoke)
 - [ ] Variant B (WordPress) — n.v.t. (standby; bij een latere B-ronde mapt de timeline-sectie naar een CrocoBuilder-blok op staging)
 - [ ] Variant C (Framework) — n.v.t. (standby; pas bij expliciete vraag naar interactieve filters)
+
+## [2026-11-30] - Variant C-astro (C2) als STANDBY-implementatie — geen livegang
+### auteur
+- Vibe (bouwer) — in opdracht van Ben TurnOK (projecteigenaar); branch `vibe/ronde-1-variant-c-astro` + PR naar `main` (niet gemerged door de bouwer).
+### reden
+- Variant C concretiseren als Astro-standby (C2 uit `AGENTS.md` sectie 1) zonder livegang: alle vijf pagina's worden bij build-tijd gerenderd uit `basis-0/content/pages.json` (enige contentbron, ingelezen via `getStaticPaths` — geen teksten gekopieerd naar .astro-bestanden), met dezelfde sectietypes als Variant A (`hero`, `highlights`, `page-header`, `contact-block`, `timeline` met year/date/category, jaarmarkers, categorie-badges en media-afbeeldingen met alt-tekst + lazy loading). Styling importeert `basis-0/tokens/tokens.css` als :root-bron en hergebruikt `variant-a-static/src/theme.css` — geen nieuwe kleuren, spacing of radiussen. Geen client-side JS (geen filters, geen scroll-animaties). Basis 0, Variant A en Variant B blijven ongewijzigd; niets wordt gedeployed of live gezet.
+### Aangelegd
+- `variant-c-astro/`: Astro-project (`package.json`, `astro.config.mjs`, `src/lib/content.mjs` (whitelist-only leeslaag), `src/layouts/Layout.astro`, `src/components/Section.astro`, `src/pages/[...slug].astro`), de 4 SVG's uit `variant-a-static/public/images/` in `public/images/`, `.gitignore` (node_modules, dist, .astro, package-lock) en `test/build-output.test.mjs`.
+- `STATUS.md`: rij voor Variant C-astro op `STANDBY` toegevoegd (frontmatter a/b/c ongewijzigd; geen live-wissel, dus `last_switch` onaangeroerd).
+- `README.md` + `docs/index.html`: readme-sync — `variant-c-astro/` toegevoegd aan de variantlijst.
+### Verificatie (lokaal, deze branch)
+- `npm install` OK; `npm run verify` groen: `astro build` bouwt alle 5 routes zonder fouten; `node --test` (7 tests) controleert dat alle 5 routes in `dist/` bestaan, dat elke pagina de titel en meta-description uit `pages.json` toont, dat `/over-ons` de 8 tijdlijn-items en de 4 SVG's bevat (lazy loading + alt-tekst), dat er geen client-side JS in de output zit en dat interne keys (`meta`/`visibility`) niet lekken.
+### Sync-status naar varianten
+- [ ] Variant A (Statisch / SSG) — ongewijzigd (geen basis-0-wijziging deze ronde; geen sync nodig)
+- [ ] Variant B (WordPress) — n.v.t. (standby; geen basis-0-sync deze ronde)
+- [x] Variant C (Framework) — nieuw: `variant-c-astro` (C2/Astro) als standby-implementatie; lokaal geverifieerd (build + 7 output-tests groen, zie Verificatie)
