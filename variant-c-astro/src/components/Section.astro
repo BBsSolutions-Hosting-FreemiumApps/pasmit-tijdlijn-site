@@ -1,0 +1,85 @@
+---
+import { cta } from '../lib/content.mjs';
+
+const { section } = Astro.props;
+
+// Onbekende ctaKey → fail-fast bij de build (geen stille fallback).
+let heroCta = null;
+if (section.type === 'hero') {
+  heroCta = cta[section.ctaKey];
+  if (!heroCta) throw new Error(`onbekende ctaKey "${section.ctaKey}" in sectie hero`);
+}
+
+// Jaarmarker vóór het eerste item van elk jaar (zelfde regel als Variant A).
+let timelineEntries = [];
+if (section.type === 'timeline') {
+  let lastYear = null;
+  for (const [index, item] of section.items.entries()) {
+    if (item.year !== lastYear) {
+      timelineEntries.push({ kind: 'year', year: item.year });
+      lastYear = item.year;
+    }
+    timelineEntries.push({ kind: 'item', index, item });
+  }
+}
+---
+{section.type === 'hero' && (
+  <section class="hero">
+    <h1>{section.heading}</h1>
+    <p>{section.subheading}</p>
+    <a class="cta" href={heroCta.href}>{heroCta.label}</a>
+  </section>
+)}
+{section.type === 'highlights' && (
+  <section class="highlights">
+    <h2>{section.heading}</h2>
+    <ul>
+      {section.items.map((item) => (
+        <li><h3>{item.title}</h3><p>{item.body}</p></li>
+      ))}
+    </ul>
+  </section>
+)}
+{section.type === 'page-header' && (
+  <section class="page-header">
+    <h1>{section.heading}</h1>
+    <p>{section.subheading}</p>
+  </section>
+)}
+{section.type === 'contact-block' && (
+  <section class="contact-block">
+    <h2>{section.heading}</h2>
+    <p>{section.body}</p>
+  </section>
+)}
+{section.type === 'timeline' && (
+  <section class="timeline">
+    <h2>{section.heading}</h2>
+    <div class="timeline-rail">
+      <div class="timeline-line" aria-hidden="true"></div>
+      {timelineEntries.map((entry) => (
+        <Fragment>
+          {entry.kind === 'year' && (
+            <div class="timeline-year"><span>{entry.year}</span></div>
+          )}
+          {entry.kind === 'item' && (
+            <article class={`timeline-item ${entry.index % 2 === 0 ? 'timeline-left' : 'timeline-right'}`}>
+              <div class="timeline-date">{entry.item.date}</div>
+              <div class="timeline-card">
+                <span class="timeline-badge">{entry.item.category}</span>
+                <h3 class="timeline-title">{entry.item.title}</h3>
+                {entry.item.media && (
+                  <div class="timeline-media">
+                    <img src={entry.item.media} alt={entry.item.title} loading="lazy" width="640" height="320">
+                  </div>
+                )}
+                <p class="timeline-excerpt">{entry.item.body}</p>
+                {entry.item.link && <a class="timeline-more" href={entry.item.link}>Lees meer</a>}
+              </div>
+            </article>
+          )}
+        </Fragment>
+      ))}
+    </div>
+  </section>
+)}
