@@ -1,0 +1,121 @@
+{
+  "$schema": "./pages.schema.json",
+  "meta": {
+    "layer": "basis-0",
+    "role": "content-source",
+    "visibility": "internal",
+    "render": "nooit op publieke pagina's — alleen intern/bron",
+    "language": "nl",
+    "brandName": "Pasmit",
+    "domain": "www.pasmit.example"
+  },
+  "navigation": {
+    "header": [
+      { "label": "Home", "slug": "/" },
+      { "label": "Diensten", "slug": "/diensten" },
+      { "label": "Over ons", "slug": "/over-ons" },
+      { "label": "Contact", "slug": "/contact" }
+    ],
+    "footer": [
+      { "label": "Diensten", "slug": "/diensten" },
+      { "label": "Contact", "slug": "/contact" },
+      { "label": "Privacy", "slug": "/privacy" }
+    ]
+  },
+  "cta": {
+    "primary": {
+      "label": "Plan een kennismaking",
+      "href": "/contact"
+    },
+    "secondary": {
+      "label": "Bekijk diensten",
+      "href": "/diensten"
+    }
+  },
+  "pages": [
+    {
+      "id": "home",
+      "slug": "/",
+      "title": "Pasmit — Heldere oplossingen die direct werken",
+      "description": "Kernomschrijving van het aanbod, de doelgroep en het belangrijkste resultaat voor de klant.",
+      "sections": [
+        {
+          "type": "hero",
+          "heading": "Sterke hoofdtitel voor de klant",
+          "subheading": "Korte ondersteunende zin over wat de klant krijgt en waarom het relevant is.",
+          "ctaKey": "primary"
+        },
+        {
+          "type": "highlights",
+          "heading": "Belangrijkste voordelen",
+          "items": [
+            {
+              "title": "Voordeel 1",
+              "body": "Korte, concrete toelichting op het eerste kernpunt."
+            },
+            {
+              "title": "Voordeel 2",
+              "body": "Korte, concrete toelichting op het tweede kernpunt."
+            },
+            {
+              "title": "Voordeel 3",
+              "body": "Korte, concrete toelichting op het derde kernpunt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diensten",
+      "slug": "/diensten",
+      "title": "Diensten — Pasmit",
+      "description": "Overzicht van de belangrijkste diensten en werkwijze.",
+      "sections": [
+        {
+          "type": "page-header",
+          "heading": "Onze diensten",
+          "subheading": "Duidelijke opbouw die makkelijk te mappen is naar blokken, secties of componenten."
+        }
+      ]
+    },
+    {
+      "id": "over-ons",
+      "slug": "/over-ons",
+      "title": "Over ons — Pasmit",
+      "description": "Korte introductie van het team, de werkwijze en de achtergrond van het bedrijf.",
+      "sections": [
+        {
+          "type": "page-header",
+          "heading": "Over ons",
+          "subheading": "Korte introductie van het team en de werkwijze."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "slug": "/contact",
+      "title": "Contact — Pasmit",
+      "description": "Neem direct contact op voor vragen of een vrijblijvend gesprek.",
+      "sections": [
+        {
+          "type": "contact-block",
+          "heading": "Direct contact",
+          "body": "Vul het formulier in of neem rechtstreeks contact op via de bekende kanalen."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "slug": "/privacy",
+      "title": "Privacy — Pasmit",
+      "description": "Privacyverklaring en informatie over de verwerking van persoonsgegevens.",
+      "sections": [
+        {
+          "type": "page-header",
+          "heading": "Privacyverklaring",
+          "subheading": "Hoe wij omgaan met persoonsgegevens en welke rechten bezoekers hebben."
+        }
+      ]
+    }
+  ]
+}

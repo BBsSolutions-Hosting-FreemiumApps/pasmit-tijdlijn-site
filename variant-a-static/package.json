@@ -1,0 +1,12 @@
+{
+  "name": "variant-a-static",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Variant A (Statisch / SSG) — reference-renderer uit basis-0 met runtime-afdwinging van het publieke contract. Geen dependencies.",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "start": "node src/serve.mjs",
+    "test": "node --test"
+  }
+}

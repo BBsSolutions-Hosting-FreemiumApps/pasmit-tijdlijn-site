@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Documentatie-overzicht van de agency-starter-4layers-template: Basis 0 + 3 varianten, altijd maximaal 1 variant live.">
+  <title>agency-starter-4layers — Documentatie-overzicht</title>
+  <!--
+    Onderdeel van de GitHub Pages-site (Pages-source: main /docs) — samen met
+    checklist.html de enige gepubliceerde content van de repository.
+    Documentatiepagina (geen variant-render): staat bewust zelfstandig, zonder koppeling
+    naar basis-0/tokens/tokens.css, zodat er geen publiek pad naar de bronmap ontstaat.
+    NB klantkopie: vervang de org/repo-placeholders ([org]/[repo]) in alle
+    github.com-verwijzingen hieronder door de eigen GitHub-org en -repo.
+    De github.com-placeholders worden op de gepubliceerde Pages-site client-side
+    opgelost door het resolutie-script onderaan deze pagina (alleen actief op de GitHub
+    Pages-host van deze repository); in de klantkopie is de plaatsingsstap hierboven
+    leidend en is het script een no-op.
+    De repository is privé: de github.com-links werken alleen voor teamleden met
+    repo-toegang — dit beleid staat zichtbaar vermeld op de pagina (zie AGENTS.md, Stap 5).
+  -->
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --primary: #1d4ed8;
+      --primary-contrast: #ffffff;
+      --border: #e5e7eb;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+    header.site {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    header.site .container { padding-top: 2rem; padding-bottom: 2rem; }
+    h1 { font-size: 2.25rem; line-height: 1.2; margin: 0 0 0.5rem; }
+    h2 { font-size: 1.75rem; line-height: 1.2; margin: 2.5rem 0 0.75rem; }
+    h3 { font-size: 1.25rem; margin: 1.5rem 0 0.5rem; }
+    p { margin: 0 0 1rem; }
+    a { color: var(--primary); }
+    .tagline { font-size: 1.25rem; color: var(--text-muted); max-width: 46rem; }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      color: var(--primary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0.25rem 0.75rem;
+      margin-top: 0.5rem;
+    }
+    code { font-family: var(--mono); font-size: 0.875rem; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.1rem 0.3rem; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; margin: 0 0 1.5rem; }
+    th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface); }
+    .status { font-family: var(--mono); font-size: 0.875rem; white-space: nowrap; }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.5rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 0 0 1.5rem;
+    }
+    .muted { color: var(--text-muted); }
+    footer.site { border-top: 1px solid var(--border); margin-top: 3rem; }
+    footer.site .container { padding-top: 1.5rem; padding-bottom: 1.5rem; font-size: 0.875rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="container">
+      <h1>agency-starter-4layers</h1>
+      <p class="tagline">Agency starter-template met Basis 0 (Figma tokens &amp; content) + 3 varianten (Statisch/SSG, WordPress/CrocoBuilder, Framework) — altijd maximaal 1 variant live.</p>
+      <span class="badge">Documentatie-overzicht · template · geen variant LIVE</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Huidige status (STATUS.md)</h2>
+      <p>Deze tabel is de mens-leesbare weergave van de machine-leesbare status in <code>STATUS.md</code> (YAML-frontmatter: <code>live_variant: none</code>). In de starter is nog <strong>geen</strong> variant <code>LIVE</code>; bij de eerste livegang wordt in de klantkopie exact één variant (A, B of C) aangewezen.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Laag</th><th>Stack</th><th>Status</th><th>URL / Locatie</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Basis 0</strong></td><td>Figma + Tokens + Content</td><td class="status">BRON</td><td><code>/basis-0/</code> (intern)</td></tr>
+            <tr><td><strong>Variant A</strong></td><td>Statisch / SSG (geen framework, geen server)</td><td class="status">STANDBY</td><td><code>https://a.pasmit.example</code> (staging/preview-placeholder)</td></tr>
+            <tr><td><strong>Variant B</strong></td><td>WordPress + CrocoBuilder</td><td class="status">STANDBY</td><td><code>https://staging.pasmit.example</code> (staging-placeholder — het hoofddomein is bestemming, geen actieve status)</td></tr>
+            <tr><td><strong>Variant C</strong></td><td>Framework (Next.js / Astro)</td><td class="status">STANDBY</td><td><code>https://c.pasmit.example</code> (staging/preview-placeholder)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Laatste sync met Basis 0: Variant A synchroon t/m <code>cfbdd83</code> (Ronde 5; tests <code>pass 2026-11-28</code> — 71 tests, Ronde 15); B en C: n.v.t. (template). Laatste live-wissel: nog niet uitgevoerd (<code>live_variant: none</code>, <code>approved_by: null</code>). De gezaghebbende, actuele status staat altijd in <code>STATUS.md</code> in de repository.</p>
+    </section>
+
+    <section>
+      <h2>Aanlooproute</h2>
+      <p class="muted">Deze GitHub-links werken alleen voor teamleden met toegang tot deze privé-repository; buitenstaanders zien de bronbestanden pas na toegang. De Pages-site zelf is publiek en staat op <code>noindex, nofollow</code>.</p>
+      <ul>
+        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/blob/main/AGENTS.md"><code>AGENTS.md</code></a> — vaste workflow- en governanceregels; lees dit eerst (inclusief het goedkeurings- en rollbackpad én de vaste agentrollen en taakvolgorde, sectie 5).</li>
+        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/blob/main/STATUS.md"><code>STATUS.md</code></a> — huidige live-status: machine-leesbare frontmatter, statustabel en het canonieke wissel-overzicht (status altijd vóór DNS).</li>
+        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a> — log van wijzigingen, sync-status en live-wissels (incl. checkboxsemantiek).</li>
+        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/blob/main/MIGRATION.md"><code>MIGRATION.md</code></a> — vast migratie-recept voor het overzetten van een bestaande site (WordPress, headless of statisch) naar Basis 0.</li>
+        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/basis-0"><code>basis-0/</code></a> — bron van waarheid: <code>tokens/tokens.json</code> (enige bron; <code>tokens.css</code> is gegenereerd), <code>content/pages.json</code> + <code>pages.schema.json</code>, <code>content/README.md</code> (renderer-contract), <code>figma/</code>.</li>
+        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/variant-a-static"><code>variant-a-static/</code></a>, <a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/variant-b-wordpress"><code>variant-b-wordpress/</code></a> en <a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/variant-c-app"><code>variant-c-app/</code></a> — de drie varianten (hooguit één <code>LIVE</code>, de rest <code>STANDBY</code> op staging/preview).</li>
+        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/.github"><code>.github/</code></a> — CI-gate (<code>workflows/validate.yml</code>), <code>CODEOWNERS</code> en de PR-template.</li>
+        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/scripts"><code>scripts/</code></a> — de validators (<code>validate-content.mjs</code>, <code>validate-governance.mjs</code>) en de tokens-generator (<code>generate-tokens-css.mjs</code>, incl. <code>--check</code> voor CI).</li>
+        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/docs"><code>docs/</code></a> — deze overzichtspagina en de interactieve startchecklist (<a href="checklist.html"><code>checklist.html</code></a>); de enige map die op de GitHub Pages-site wordt gepubliceerd (twee pagina's).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Mappenoverzicht</h2>
+      <div class="card">
+        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/basis-0">basis-0/ — bron van waarheid (nooit direct live)</a></h3>
+        <ul>
+          <li><code>content/pages.json</code> — content en structuur (publieke whitelist: <code>navigation</code>, <code>cta</code>, <code>pages</code>); <code>pages.schema.json</code> — JSON Schema (draft 2020-12); <code>content/README.md</code> — renderer-contract en debugregels.</li>
+          <li><code>tokens/tokens.json</code> — enige bewerkbare tokenbron; <code>tokens/tokens.css</code> — gegenereerd artefact (regenereren via <code>node scripts/generate-tokens-css.mjs</code>).</li>
+          <li><code>figma/</code> — ontwerpafspraken en bronlinks voor het Figma-bestand.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/variant-a-static">variant-a-static/ — Statisch / SSG (STANDBY)</a></h3>
+        <ul>
+          <li>Reference-renderer met runtime-afdwinging van het publieke contract: <code>src/allowlist.mjs</code> (DTO-whitelist), <code>src/guard.mjs</code> (harde lek-blokkade), <code>src/render.mjs</code>, <code>src/server.mjs</code> (noindex, basic auth, debug hard-off in productie), <code>src/build.mjs</code> en <code>src/serve.mjs</code>.</li>
+          <li><code>test/</code> — renderer-tests (allowlist, guard, server, build-smoke); samen met <code>scripts/test/</code> 71 tests in de CI-gate (Ronde 15).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/variant-b-wordpress">variant-b-wordpress/ — WordPress + CrocoBuilder (STANDBY)</a></h3>
+        <ul>
+          <li>Werkafspraak: wijzigingen eerst in <code>basis-0/</code>, sync gericht naar staging/kopie via de CrocoBuilder-workflow met goedkeuring vooraf; debug achter authenticatie, staging altijd <code>noindex</code>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/variant-c-app">variant-c-app/ — Framework (STANDBY)</a></h3>
+        <ul>
+          <li>Headless-variant: C1 = Next.js/App (Vercel Edge) of C2 = Astro (static output of edge-adapter) + headless CMS / visuele editor (Sanity, Decap of Builder.io) die content via <code>basis-0/</code> aanlevert; tokens/content overgenomen uit <code>basis-0/</code> volgens hetzelfde renderer-contract.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/scripts">scripts/</a> en <a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/.github">.github/</a> — afdwinging</h3>
+        <ul>
+          <li><code>scripts/validate-content.mjs</code> en <code>scripts/validate-governance.mjs</code> — dependency-vrije validators (JSON-syntaxis, schema, nav↔pages, tokens-drift, 1-Live-regel, DNS-neutrale placeholders).</li>
+          <li><code>scripts/generate-tokens-css.mjs</code> — tokens-generator met <code>--check</code>-modus.</li>
+          <li><code>.github/workflows/validate.yml</code> — CI-gate op PR's en pushes naar <code>main</code>; <code>CODEOWNERS</code> — verplichte review per pad; <code>pull_request_template.md</code> — PR-checklist met goedkeurings- en rollbackpad.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site/tree/main/docs">docs/ — documentatie (deze pagina + checklist.html)</a></h3>
+        <ul>
+          <li>Statische documentatie; deze map wordt op GitHub Pages gepubliceerd (Pages-source: <code>main</code> / <code>docs</code>) — twee pagina's: dit overzicht en de startchecklist. Beide pagina's staan op <code>noindex, nofollow</code> en tonen geen ruwe bron-, meta- of debug-JSON.</li>
+          <li><code>docs/checklist.html</code> — interactieve startchecklist "website beginnen": afvinken wat je al hebt of wilt per fase, voortgang per fase, export als kant-en-klare GitHub-issue-tekst met acceptatiecriteria en download als Markdown-bestand; vinkjes worden lokaal in de browser bewaard (geen server, geen tracking).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Zo start je een klantkopie</h2>
+      <ol>
+        <li>Kopieer deze template en vul de placeholders in: <code>[Klantnaam]</code>, de DNS-neutrale domeinplaceholders (<code>.example</code> → het echte klantdomein), vervang de org/repo-URL's (<code>github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site</code>) in <code>docs/</code> door de eigen org/repo en vervang <code>@BenjaminSmitBBsS</code> in <code>.github/CODEOWNERS</code> door het eigen GitHub-account of team.</li>
+        <li>Wijs in <code>STATUS.md</code> exact één variant aan als <code>LIVE</code> — statuscommit altijd vóór de DNS-mutatie (zie het wissel-overzicht).</li>
+        <li>Schakel branch protection in op <code>main</code> in GitHub: required pull-request reviews (CODEOWNERS) + required statuscheck <code>Validate</code> — zie <code>AGENTS.md</code>, sectie 4.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="container">
+      <p>Deze pagina en <a href="checklist.html"><code>checklist.html</code></a> zijn de enige gepubliceerde content van deze repository op GitHub Pages; beide staan op <code>noindex, nofollow</code>. Bron van waarheid is de repository zelf: <a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/pasmit-tijdlijn-site">pasmit-tijdlijn-site op GitHub</a> (privé — de link werkt alleen voor teamleden met repo-toegang). De actuele LIVE/STANDBY-stand staat altijd in <code>STATUS.md</code>.</p>
+    </div>
+  </footer>
+  <script>
+    // Placeholder-resolutie (alleen docs/, geen variant-render): op de GitHub Pages-site
+    // (*.github.io/<repo>) worden de [org]/[repo]-placeholders in de hrefs op deze pagina
+    // vervangen door de werkelijke org en repo uit de URL. De template blijft daarmee
+    // neutraal (AGENTS.md, sectie 3, regel 7); in een klantkopie vult Fase 1 de placeholders
+    // al in en is dit script een no-op. Lokaal (file://) of op een andere host verandert er niets.
+    (function () {
+      var host = window.location.hostname;
+      if (!/\.github\.io$/.test(host)) { return; }
+      var org = host.slice(0, -".github.io".length);
+      var repo = decodeURIComponent((window.location.pathname.split("/")[1] || "").trim());
+      if (!org || !repo) { return; }
+      var links = document.querySelectorAll('a[href*="[org]/[repo]"]');
+      for (var i = 0; i < links.length; i = i + 1) {
+        links[i].href = links[i].getAttribute("href").replace("[org]/[repo]", org + "/" + repo);
+      }
+    })();
+  </script>
+</body>
+</html>

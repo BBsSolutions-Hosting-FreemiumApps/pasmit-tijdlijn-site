@@ -1,0 +1,50 @@
+name: Validate
+
+# CI-gate voor de governance- en bronregels uit AGENTS.md:
+# - JSON-syntaxis + pages.json tegen pages.schema.json (whitelist, sections[].type)
+# - nav↔pages-invariant (geen navigatie naar niet-bestaande pagina's)
+# - tokens.css synchroon met tokens.json (enige bron)
+# - 1-Live-regel: maximaal één variant "live" in STATUS.md-frontmatter,
+#   frontmatter en status­tabel synchroon, hoofddomein nooit actief bij STANDBY
+# - alle domeinverwijzingen DNS-neutraal (.example/.invalid)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Content & governance checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: JSON-syntax, schema-regels, nav-pages-invariant, tokens-drift
+        run: node scripts/validate-content.mjs
+
+      - name: tokens.css actueel? (gegenereerd uit tokens.json)
+        run: node scripts/generate-tokens-css.mjs --check
+
+      - name: Variant A — reference-renderer tests (allowlist/guard/debug/noindex) + build-smoke
+        run: |
+          node --test "variant-a-static/test/*.test.mjs"
+          node variant-a-static/src/build.mjs
+
+      - name: Scripts — validator- en generator-tests (incl. e2e-fixtures)
+        run: node --test "scripts/test/*.test.mjs"
+
+      - name: JSON Schema-validatie van pages.json (ajv, draft 2020-12)
+        run: npx -y ajv-cli@5.0.0 validate --spec=draft2020 -s basis-0/content/pages.schema.json -d basis-0/content/pages.json
+
+      - name: 1-Live-regel, frontmatter-tabel-sync, DNS-neutrale placeholders
+        run: node scripts/validate-governance.mjs

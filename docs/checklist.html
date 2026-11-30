@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Interactieve startchecklist voor het beginnen van een website met de agency-starter-4layers-template: afvinken per fase, export als GitHub-issue of download als Markdown.">
+  <title>agency-starter-4layers — Startchecklist website</title>
+  <!--
+    Interactieve startchecklist, onderdeel van de GitHub Pages-site (Pages-source: main /docs).
+    Stijgt bewust zelfstandig, zonder koppeling naar basis-0/tokens/tokens.css, zodat er geen
+    publiek pad naar de bronmap ontstaat. Alle vinkjes worden uitsluitend lokaal bewaard
+    (localStorage van deze browser); duurzame vastlegging gebeurt via de export als GitHub-issue.
+  -->
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --primary: #1d4ed8;
+      --primary-contrast: #ffffff;
+      --border: #e5e7eb;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+    header.site { background: var(--surface); border-bottom: 1px solid var(--border); }
+    header.site .container { padding-top: 2rem; padding-bottom: 2rem; }
+    h1 { font-size: 2.25rem; line-height: 1.2; margin: 0 0 0.5rem; }
+    h2 { font-size: 1.5rem; line-height: 1.2; margin: 2.5rem 0 0.75rem; }
+    h2 .count, p .count { font-family: var(--mono); font-size: 0.875rem; color: var(--text-muted); font-weight: normal; }
+    p { margin: 0 0 1rem; }
+    a { color: var(--primary); }
+    code { font-family: var(--mono); font-size: 0.875rem; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0.1rem 0.3rem; }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.5rem; }
+    .badge { display: inline-block; font-family: var(--mono); font-size: 0.875rem; color: var(--primary); background: var(--bg); border: 1px solid var(--border); border-radius: 9999px; padding: 0.25rem 0.75rem; margin-top: 0.5rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin: 0 0 1.5rem; }
+    .muted { color: var(--text-muted); }
+    label { display: block; margin-bottom: 0.75rem; }
+    input[type="text"] { width: 100%; max-width: 24rem; padding: 0.5rem 0.75rem; font-size: 1rem; font-family: var(--sans); border: 1px solid var(--border); border-radius: 4px; }
+    button { display: inline-block; padding: 0.5rem 1rem; margin: 0 0.5rem 0.5rem 0; font-size: 0.9375rem; font-family: var(--sans); color: var(--primary-contrast); background: var(--primary); border: 1px solid var(--primary); border-radius: 6px; cursor: pointer; }
+    button.secondary { color: var(--primary); background: var(--bg); border: 1px solid var(--primary); }
+    textarea { width: 100%; min-height: 16rem; margin-top: 1rem; padding: 0.75rem; font-family: var(--mono); font-size: 0.875rem; border: 1px solid var(--border); border-radius: 4px; }
+    #totaal { font-weight: 600; }
+    footer.site { border-top: 1px solid var(--border); margin-top: 3rem; }
+    footer.site .container { padding-top: 1.5rem; padding-bottom: 1.5rem; font-size: 0.875rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="container">
+      <h1>Website starten met agency-starter-4layers</h1>
+      <span class="badge">Interactieve startchecklist &middot; lokaal in de browser &middot; geen variant LIVE</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Project</h2>
+      <div class="card">
+        <p>Vink per fase af wat al geregeld is. De vinkjes worden alleen in deze browser bewaard (per projectnaam). Voor een duurzame vastlegging: exporteer naar een GitHub-issue.</p>
+        <label for="project">Projectnaam (klant)</label>
+        <input type="text" id="project" placeholder="[Klantnaam]">
+        <p id="totaal">0 van 0 afgevinkt</p>
+        <button id="exportBtn" type="button">Exporteer als GitHub-issue</button>
+        <button id="downloadBtn" type="button" class="secondary">Download als Markdown</button>
+        <button id="resetBtn" type="button" class="secondary">Reset vinkjes</button>
+        <textarea id="export" hidden spellcheck="false" aria-label="Issue-tekst"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <h2>Fase 1 &mdash; Repo &amp; template <span class="count" data-count="f1"></span></h2>
+      <ul>
+        <li><label><input type="checkbox" data-id="r1" data-fase="f1"> Klantkopie van de template aangemaakt</label></li>
+        <li><label><input type="checkbox" data-id="r2" data-fase="f1"> Placeholders ingevuld: <code>[Klantnaam]</code>, DNS-neutrale domeinplaceholders vervangen door het echte klantdomein, org/repo-URL's in <code>docs/</code> (<code>github.com/[org]/[repo]</code>) vervangen door de eigen org/repo, en <code>@BenjaminSmitBBsS</code> in <code>.github/CODEOWNERS</code> vervangen door eigen GitHub-account/team</label></li>
+        <li><label><input type="checkbox" data-id="r3" data-fase="f1"> Branch protection aan op <code>main</code>: required pull-request reviews (CODEOWNERS) + required statuscheck <code>Validate</code></label></li>
+        <li><label><input type="checkbox" data-id="r4" data-fase="f1"> GitHub Pages-source gezet op <code>main</code> / <code>/docs</code> (alleen docs gepubliceerd)</label></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Fase 2 &mdash; Basis 0 (bron) <span class="count" data-count="f2"></span></h2>
+      <ul>
+        <li><label><input type="checkbox" data-id="b1" data-fase="f2"> Design tokens gevuld in <code>basis-0/tokens/tokens.json</code> (enige bron)</label></li>
+        <li><label><input type="checkbox" data-id="b2" data-fase="f2"> <code>tokens.css</code> geregenereerd met <code>node scripts/generate-tokens-css.mjs</code> (geen drift)</label></li>
+        <li><label><input type="checkbox" data-id="b3" data-fase="f2"> Content en structuur gevuld in <code>basis-0/content/pages.json</code>, conform <code>pages.schema.json</code></label></li>
+        <li><label><input type="checkbox" data-id="b4" data-fase="f2"> Ontbrekende sectietypes eerst uitgebreid in <code>pages.schema.json</code> + de tabel in <code>basis-0/content/README.md</code> + <code>CHANGELOG.md</code>-entry</label></li>
+        <li><label><input type="checkbox" data-id="b5" data-fase="f2"> <code>CHANGELOG.md</code>-entry toegevoegd (datum, auteur, reden)</label></li>
+        <li><label><input type="checkbox" data-id="b6" data-fase="f2"> Validators lokaal groen: <code>validate-content.mjs</code> en <code>validate-governance.mjs</code></label></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Fase 3 &mdash; Migratie bestaande site <span class="count" data-count="f3"></span> <span class="muted">(alleen bij overname; zie <code>MIGRATION.md</code>)</span></h2>
+      <ul>
+        <li><label><input type="checkbox" data-id="m1" data-fase="f3"> Audit afgerond en als rapport uitgebracht; migratieronde goedgekeurd door de projecteigenaar</label></li>
+        <li><label><input type="checkbox" data-id="m2" data-fase="f3"> Sectietypes vastgesteld tegen <code>pages.schema.json</code></label></li>
+        <li><label><input type="checkbox" data-id="m3" data-fase="f3"> Design teruggevoerd naar <code>tokens.json</code> (kleuren, fonts, spacing, breakpoints)</label></li>
+        <li><label><input type="checkbox" data-id="m4" data-fase="f3"> Content genormaliseerd naar <code>pages.json</code> (uitsluitend de whitelist navigation, cta en pages)</label></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Fase 4 &mdash; Variant <span class="count" data-count="f4"></span></h2>
+      <ul>
+        <li><label><input type="checkbox" data-id="v1" data-fase="f4"> Variant gekozen: A (Statisch / SSG), B (WordPress/CrocoBuilder) of C (Framework)</label></li>
+        <li><label><input type="checkbox" data-id="v2" data-fase="f4"> Omgeving draait op staging/preview</label></li>
+        <li><label><input type="checkbox" data-id="v3" data-fase="f4"> Staging-tests pass: desktop/mobiel, links, formulieren, console-fouten</label></li>
+        <li><label><input type="checkbox" data-id="v4" data-fase="f4"> Staging op <code>noindex, nofollow</code>; debug alleen achter authenticatie</label></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Fase 5 &mdash; Live-wissel <span class="count" data-count="f5"></span> <span class="muted">(status altijd v&oacute;&oacute;r DNS)</span></h2>
+      <ul>
+        <li><label><input type="checkbox" data-id="l1" data-fase="f5"> Goedkeuring approver vastgelegd in <code>STATUS.md</code> (<code>approved_by</code> + <code>approval_ref</code>)</label></li>
+        <li><label><input type="checkbox" data-id="l2" data-fase="f5"> <code>STATUS.md</code> bijgewerkt in &eacute;&eacute;n statuscommit: nieuwe variant <code>LIVE</code>, oude op <code>STANDBY</code></label></li>
+        <li><label><input type="checkbox" data-id="l3" data-fase="f5"> <code>last_switch</code> volledig ingevuld, inclusief <code>rollback_target</code>, <code>built_by</code> en <code>reviewed_by</code></label></li>
+        <li><label><input type="checkbox" data-id="l4" data-fase="f5"> DNS/routing pas na de statuscommit omgezet</label></li>
+        <li><label><input type="checkbox" data-id="l5" data-fase="f5"> Healthcheck op live uitgevoerd (geen meta- of debug-JSON zichtbaar)</label></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Fase 6 &mdash; Nazorg <span class="count" data-count="f6"></span> <span class="muted">(optioneel)</span></h2>
+      <ul>
+        <li><label><input type="checkbox" data-id="n1" data-fase="f6"> Pages CMS ingericht voor klantbewerkbaarheid — git-based CMS op GitHub + Cloudflare Pages: de klant bewerkt uitsluitend content en media via e-mailinvite (geen tokens of structuur; opbouw en config blijven bij de projecteigenaar); elke contentwijziging via PR met schema-validatie en <code>CHANGELOG.md</code>-entry (definitie: AGENTS.md, sectie 1)</label></li>
+        <li><label><input type="checkbox" data-id="n2" data-fase="f6"> Klantinstructie en overdracht opgeleverd</label></li>
+        <li><label><input type="checkbox" data-id="n3" data-fase="f6"> <code>STATUS.md</code> en <code>CHANGELOG.md</code> actueel bij projectoverdracht</label></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="container">
+      <p>De vinkjes worden uitsluitend lokaal in deze browser bewaard (localStorage) en nooit naar een server gestuurd. Bron van waarheid is de repository; de gezaghebbende status staat altijd in <code>STATUS.md</code>. Exporteer naar een GitHub-issue voor duurzame vastlegging en opvolging.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var KEY = 'agency-starter-4layers-startchecklist-v1';
+      var state;
+      try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+      if (!state.checked) { state.checked = {}; }
+      var project = document.getElementById('project');
+      project.value = state.project || '';
+      project.addEventListener('change', function () { state.project = project.value; save(); });
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"][data-id]'));
+      boxes.forEach(function (b) {
+        b.checked = !!state.checked[b.getAttribute('data-id')];
+        b.addEventListener('change', function () {
+          state.checked[b.getAttribute('data-id')] = b.checked;
+          save(); update();
+        });
+      });
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+      function items() {
+        return boxes.map(function (b) {
+          var li = b.closest('li');
+          return { id: b.getAttribute('data-id'), fase: b.getAttribute('data-fase'), text: li.innerText.trim(), done: b.checked };
+        });
+      }
+      function update() {
+        var its = items();
+        var done = its.filter(function (i) { return i.done; }).length;
+        document.getElementById('totaal').textContent = done + ' van ' + its.length + ' afgevinkt';
+        var per = {};
+        its.forEach(function (i) {
+          if (!per[i.fase]) { per[i.fase] = { d: 0, t: 0 }; }
+          per[i.fase].t++;
+          if (i.done) { per[i.fase].d++; }
+        });
+        Object.keys(per).forEach(function (f) {
+          var el = document.querySelector('[data-count="' + f + '"]');
+          if (el) { el.textContent = per[f].d + '/' + per[f].t; }
+        });
+      }
+      function md() {
+        var its = items();
+        var p = (state.project || '').trim() || '[Klantnaam]';
+        var lines = [];
+        lines.push('# Website-start — ' + p);
+        lines.push('');
+        lines.push('Gegenereerd met de startchecklist (docs/checklist.html) op ' + new Date().toISOString().slice(0, 10) + '.');
+        lines.push('');
+        lines.push('## Nog te doen — acceptatiecriteria');
+        var todo = its.filter(function (i) { return !i.done; });
+        if (todo.length === 0) { lines.push('- Alle fasen zijn afgevinkt.'); }
+        todo.forEach(function (i) { lines.push('- [ ] ' + i.text); });
+        lines.push('');
+        lines.push('## Al afgerond');
+        var klaar = its.filter(function (i) { return i.done; });
+        if (klaar.length === 0) { lines.push('- (nog niets afgevinkt)'); }
+        klaar.forEach(function (i) { lines.push('- [x] ' + i.text); });
+        lines.push('');
+        lines.push('## Definitie van klaar');
+        lines.push('Alle nog-te-doen-items zijn afgevinkt en vastgelegd in CHANGELOG.md; de LIVE-variant staat in STATUS.md synchroon met Basis 0 (zie AGENTS.md).');
+        return lines.join('\n');
+      }
+      document.getElementById('exportBtn').addEventListener('click', function () {
+        var t = document.getElementById('export');
+        t.hidden = false;
+        t.value = md();
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t.value); }
+        t.focus(); t.select();
+      });
+      document.getElementById('downloadBtn').addEventListener('click', function () {
+        var blob = new Blob([md()], { type: 'text/markdown' });
+        var a = document.createElement('a');
+        var slug = ((state.project || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')) || 'klantnaam';
+        a.href = URL.createObjectURL(blob);
+        a.download = 'startchecklist-' + slug + '.md';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        if (window.confirm('Alle vinkjes van deze checklist wissen?')) {
+          state.checked = {};
+          save();
+          boxes.forEach(function (b) { b.checked = false; });
+          update();
+        }
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>
