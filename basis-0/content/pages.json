@@ -82,12 +82,78 @@
       "id": "over-ons",
       "slug": "/over-ons",
       "title": "Over ons — Pasmit",
-      "description": "Korte introductie van het team, de werkwijze en de achtergrond van het bedrijf.",
+      "description": "Korte introductie van het team, de werkwijze en de geschiedenis van het bedrijf.",
       "sections": [
         {
           "type": "page-header",
           "heading": "Over ons",
           "subheading": "Korte introductie van het team en de werkwijze."
+        },
+        {
+          "type": "timeline",
+          "heading": "Onze geschiedenis",
+          "items": [
+            {
+              "year": "2018",
+              "date": "Januari 2018",
+              "category": "Oprichting",
+              "title": "Het idee ontstaat",
+              "body": "Wat begon als een side-project op een zolderkamer groeide uit tot een plan voor een volwaardig product. De eerste schetsen werden op papier gemaakt.",
+              "media": "/images/idee.svg"
+            },
+            {
+              "year": "2018",
+              "date": "Juni 2018",
+              "category": "Oprichting",
+              "title": "Bedrijf officieel opgericht",
+              "body": "Inschrijving bij de Kamer van Koophandel en de eerste kantoorruimte gehuurd, twee kamers boven een fietsenwinkel."
+            },
+            {
+              "year": "2019",
+              "date": "Maart 2019",
+              "category": "Product",
+              "title": "Eerste versie live",
+              "body": "Na maanden bouwen ging de eerste publieke versie live voor een kleine groep testgebruikers, met dagelijkse updates op basis van hun feedback.",
+              "media": "/images/launch.svg"
+            },
+            {
+              "year": "2019",
+              "date": "November 2019",
+              "category": "Team",
+              "title": "Eerste medewerkers",
+              "body": "Het team groeide van twee naar zes personen, met de eerste developers en een vaste designer aan boord."
+            },
+            {
+              "year": "2020",
+              "date": "Augustus 2020",
+              "category": "Mijlpaal",
+              "title": "10.000 gebruikers",
+              "body": "Een belangrijke mijlpaal: de teller tikte de 10.000 actieve gebruikers aan, precies twee jaar na de oprichting.",
+              "media": "/images/groei.svg"
+            },
+            {
+              "year": "2021",
+              "date": "Mei 2021",
+              "category": "Product",
+              "title": "Grote productlancering 2.0",
+              "body": "Een volledig vernieuwde versie met nieuwe interface, snellere prestaties en voor het eerst een mobiele app."
+            },
+            {
+              "year": "2023",
+              "date": "Februari 2023",
+              "category": "Team",
+              "title": "Nieuw kantoor",
+              "body": "Het team is inmiddels gegroeid naar 25 medewerkers en verhuisde naar een groter kantoor aan de rand van de stad.",
+              "media": "/images/kantoor.svg"
+            },
+            {
+              "year": "2026",
+              "date": "September 2026",
+              "category": "Mijlpaal",
+              "title": "Vandaag",
+              "body": "Nog steeds groeiend, met dank aan alle gebruikers en klanten die vanaf het begin vertrouwen gaven."
+            }
+          ]
         }
       ]
     },

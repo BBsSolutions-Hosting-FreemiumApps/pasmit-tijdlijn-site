@@ -39,6 +39,40 @@ const renderSection = (s, cta) => {
   <h2>${escapeHtml(s.heading)}</h2>
   <p>${escapeHtml(s.body)}</p>
 </section>`;
+    case 'timeline': {
+      // Statische tijdlijn (geen client-side JS): jaarmarker vóór het eerste item van elk jaar,
+      // kaarten afwisselend links/rechts (timeline-left/timeline-right) op basis van de itemvolgorde.
+      const parts = [];
+      let lastYear = null;
+      s.items.forEach((item, index) => {
+        if (item.year !== lastYear) {
+          parts.push(`    <div class="timeline-year"><span>${escapeHtml(item.year)}</span></div>`);
+          lastYear = item.year;
+        }
+        const side = index % 2 === 0 ? 'timeline-left' : 'timeline-right';
+        const media = item.media
+          ? `\n      <div class="timeline-media"><img src="${escapeHtml(item.media)}" alt="" loading="lazy" width="640" height="320"></div>`
+          : '';
+        const link = item.link
+          ? `\n      <a class="timeline-more" href="${escapeHtml(item.link)}">Lees meer</a>`
+          : '';
+        parts.push(`    <article class="timeline-item ${side}">
+      <div class="timeline-date">${escapeHtml(item.date)}</div>
+      <div class="timeline-card">
+        <span class="timeline-badge">${escapeHtml(item.category)}</span>
+        <h3 class="timeline-title">${escapeHtml(item.title)}</h3>${media}
+        <p class="timeline-excerpt">${escapeHtml(item.body)}</p>${link}
+      </div>
+    </article>`);
+      });
+      return `<section class="timeline">
+  <h2>${escapeHtml(s.heading)}</h2>
+  <div class="timeline-rail">
+    <div class="timeline-line" aria-hidden="true"></div>
+${parts.join('\n')}
+  </div>
+</section>`;
+    }
     default:
       throw new Error(`onbekend sectietype "${s?.type}" — uitbreiden in pages.schema.json`);
   }

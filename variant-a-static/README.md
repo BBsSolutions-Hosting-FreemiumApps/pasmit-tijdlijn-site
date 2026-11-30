@@ -24,5 +24,6 @@ Deze variant is een statische, light-weight opzet: een **dependency-vrije Node-r
 - **Categorie:** Statisch / SSG — geen framework, geen server (geen client-side JS)
 - **Renderer:** dependency-vrije Node ESM-renderer (`src/`); statische build naar `dist/` via `node src/build.mjs`
 - **Stijlen:** `tokens.css` (`:root`-variabelen) + `theme.css` (thematische toepassing, geen hardcoded waarden); de build kopieert beide naar `dist/` en de server serveert `/tokens.css` + `/theme.css`
-- **Content:** Dynamisch gegenereerd uit `pages.json`
+- **Media:** `public/images/` (tijdlijn-illustraties uit het pasmit-prototype; extensie-whitelist `.svg`, fail-fast op andere extensies) — de build kopieert ze naar `dist/images/`; de server serveert `/images/<naam>.svg` achter een naam-whitelist, dezelfde leak-guard en dezelfde noindex-regels als de pagina's
+- **Content:** Dynamisch gegenereerd uit `pages.json` (incl. het sectietype `timeline` voor de tijdlijn op `/over-ons`)
 - **Hosting:** Cloudflare Pages (Edge)

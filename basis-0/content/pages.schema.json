@@ -83,7 +83,7 @@
       "type": "object",
       "required": ["type"],
       "properties": {
-        "type": { "enum": ["hero", "highlights", "page-header", "contact-block"] },
+        "type": { "enum": ["hero", "highlights", "page-header", "contact-block", "timeline"] },
         "heading": { "type": "string", "minLength": 1 },
         "subheading": { "type": "string" },
         "body": { "type": "string" },
@@ -93,12 +93,17 @@
           "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["title", "body"],
             "properties": {
               "title": { "type": "string", "minLength": 1 },
-              "body": { "type": "string", "minLength": 1 }
+              "body": { "type": "string", "minLength": 1 },
+              "year": { "type": "string", "pattern": "^[0-9]{4}$" },
+              "date": { "type": "string", "minLength": 1 },
+              "category": { "type": "string", "minLength": 1 },
+              "media": { "type": "string", "pattern": "^/" },
+              "link": { "type": "string", "pattern": "^/" }
             },
-            "additionalProperties": false
+            "additionalProperties": false,
+            "$comment": "Union van item-velden per sectietype: highlights gebruikt title+body, timeline gebruikt year/date/category/title/body (+optioneel media/link, altijd same-origin paden beginnend met \"/\"). De verplichte velden per type staan in de allOf-branches hieronder."
           }
         }
       },
@@ -110,7 +115,10 @@
         },
         {
           "if": { "properties": { "type": { "const": "highlights" } }, "required": ["type"] },
-          "then": { "required": ["heading", "items"] }
+          "then": {
+            "required": ["heading", "items"],
+            "properties": { "items": { "items": { "required": ["title", "body"] } } }
+          }
         },
         {
           "if": { "properties": { "type": { "const": "page-header" } }, "required": ["type"] },
@@ -119,6 +127,17 @@
         {
           "if": { "properties": { "type": { "const": "contact-block" } }, "required": ["type"] },
           "then": { "required": ["heading", "body"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "timeline" } }, "required": ["type"] },
+          "then": {
+            "required": ["heading", "items"],
+            "properties": {
+              "items": {
+                "items": { "required": ["year", "date", "category", "title", "body"] }
+              }
+            }
+          }
         }
       ]
     }

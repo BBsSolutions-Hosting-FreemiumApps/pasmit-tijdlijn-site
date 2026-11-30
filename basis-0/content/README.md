@@ -24,6 +24,7 @@ Het schema (`pages.schema.json`) definieert de toegestane `type`-waarden en verp
 | `highlights` | `heading`, `items[]` met per item `title` + `body` |
 | `page-header` | `heading`, `subheading` |
 | `contact-block` | `heading`, `body` |
+| `timeline` | `heading`, `items[]` met per item `year`, `date`, `category`, `title`, `body` — optioneel `media` en `link` (altijd same-origin paden, beginnend met `/`; de renderer zet jaarmarkers per `year` boven de kaarten) |
 
 Een nieuw sectietype wordt eerst in `pages.schema.json` en deze tabel vastgelegd (met `CHANGELOG.md`-entry) voordat renderers het gebruiken.
 

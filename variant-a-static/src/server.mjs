@@ -30,6 +30,11 @@ const defaultSourcePath = join(dirname(fileURLToPath(import.meta.url)), '../../b
 const defaultTokensCssPath = join(dirname(fileURLToPath(import.meta.url)), '../../basis-0/tokens/tokens.css');
 const defaultTokensSourcePath = join(dirname(fileURLToPath(import.meta.url)), '../../basis-0/tokens/tokens.json');
 const defaultThemeCssPath = join(dirname(fileURLToPath(import.meta.url)), 'theme.css');
+const defaultPublicDir = join(dirname(fileURLToPath(import.meta.url)), '../public');
+
+// Whitelist voor media-assets: alléén svg, alléén kale naam (geen mappen, geen "..", geen
+// extensieloze of andere extensies) — elke traversal of ander bestandstype valt hierdoor hard terug op 404.
+const ASSET_NAME_RE = /^[a-z0-9-]+\.svg$/i;
 
 const NOINDEX = { 'x-robots-tag': 'noindex, nofollow' };
 
@@ -115,6 +120,26 @@ export async function handleRequest(request, env = {}, deps = {}) {
       return new Response(cssText, {
         status: 200,
         headers: { 'content-type': 'text/css; charset=utf-8', ...(isProduction ? {} : NOINDEX), ...authHeaders },
+      });
+    }
+
+    // 4b. Media-assets (bijv. tijdlijn-afbeeldingen): uitsluitend /images/<naam>.svg uit de
+    //     variant-eigen public/-map — naam-whitelist hierboven blokkeert traversal (".."),
+    //     mappen en elke andere extensie. De SVG passeert dezelfde leak-guard als HTML/JSON/CSS.
+    if (path.startsWith('/images/')) {
+      const name = path.slice('/images/'.length);
+      if (!ASSET_NAME_RE.test(name)) return new Response('Not Found', { status: 404, headers: baseHeaders });
+      let svg;
+      try {
+        // URL-spiegeling van de public/-structuur: /images/<naam>.svg → public/images/<naam>.svg
+        svg = readFileSync(join(deps.publicDir ?? defaultPublicDir, 'images', name), 'utf8');
+      } catch {
+        return new Response('Not Found', { status: 404, headers: baseHeaders });
+      }
+      assertNoInternalLeak(svg, source);
+      return new Response(svg, {
+        status: 200,
+        headers: { 'content-type': 'image/svg+xml; charset=utf-8', ...(isProduction ? {} : NOINDEX), ...authHeaders },
       });
     }
 

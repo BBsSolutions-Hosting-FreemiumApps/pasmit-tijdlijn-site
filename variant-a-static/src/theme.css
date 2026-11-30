@@ -110,3 +110,242 @@ footer {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
 }
+
+/* ---- Tijdlijn (sectietype "timeline" uit basis-0/content/pages.json) ----
+ * Geport vanuit het losstaande plugin-pasmit-1-prototype (Cool Timeline-stijl) en
+ * herschreven op Basis 0-tokens (kleuren, spacing, radius, schaduw uit tokens css).
+ * Met opzet alléén losse classnamen in de selectoren (bijv ".timeline-left" als
+ * eigen regel, nooit twee klassen aan elkaar geplakt): de domeinscan in de
+ * governance-validator vlagt aan elkaar gekoppelde klassen als mogelijke hostnamen.
+ * De middenkolombreedte heeft geen token en is variant-eigen (lokale variabele).
+ */
+
+.timeline {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+
+.timeline h2 {
+  margin: 0 0 var(--space-8);
+  font-size: var(--font-size-xl);
+  text-align: center;
+}
+
+.timeline-rail {
+  --timeline-mid: 210px;
+  position: relative;
+  padding: var(--space-2) 0 var(--space-8);
+}
+
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--color-border);
+}
+
+.timeline-year {
+  position: relative;
+  text-align: center;
+  margin: 0 0 var(--space-8);
+}
+
+.timeline-year span {
+  display: inline-block;
+  min-width: 86px;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-primary-contrast);
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr var(--timeline-mid) 1fr;
+  align-items: start;
+  margin-bottom: var(--space-12);
+}
+
+.timeline-date {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-bg);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-full);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 0 0 6px var(--color-bg);
+}
+
+.timeline-card {
+  position: relative;
+  grid-row: 1;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-6);
+}
+
+.timeline-left .timeline-card {
+  grid-column: 1;
+  text-align: right;
+}
+
+.timeline-right .timeline-card {
+  grid-column: 3;
+}
+
+/* Richtingpijlen van de kaart naar de middenlijn (rand + vulling in de kaartkleur) */
+.timeline-card::before,
+.timeline-card::after {
+  content: "";
+  position: absolute;
+  top: var(--space-6);
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.timeline-left .timeline-card::before {
+  right: -11px;
+  border-width: 11px 0 11px 11px;
+  border-color: transparent transparent transparent var(--color-border);
+}
+
+.timeline-left .timeline-card::after {
+  right: -10px;
+  border-width: 10px 0 10px 10px;
+  border-color: transparent transparent transparent var(--color-surface);
+}
+
+.timeline-right .timeline-card::before {
+  left: -11px;
+  border-width: 11px 11px 11px 0;
+  border-color: transparent var(--color-border) transparent transparent;
+}
+
+.timeline-right .timeline-card::after {
+  left: -10px;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent var(--color-surface) transparent transparent;
+}
+
+.timeline-badge {
+  display: inline-block;
+  margin: 0 0 var(--space-3);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.timeline-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-tight);
+}
+
+.timeline-media {
+  margin: 0 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.timeline-media img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.timeline-excerpt {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.timeline-more {
+  display: inline-block;
+  margin-top: var(--space-3);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.timeline-more:hover,
+.timeline-more:focus {
+  text-decoration: underline;
+}
+
+/* Mobiel: één kolom met de lijn links (dezelfde omslag als het pasmit-prototype) */
+@media (max-width: 860px) {
+  .timeline {
+    padding: var(--space-6) var(--space-4) var(--space-12);
+  }
+
+  .timeline-line {
+    left: 16px;
+    margin-left: 0;
+  }
+
+  .timeline-year {
+    text-align: left;
+    padding-left: 44px;
+    margin-bottom: var(--space-6);
+  }
+
+  .timeline-item {
+    display: block;
+    padding-left: 44px;
+    margin-bottom: var(--space-8);
+  }
+
+  .timeline-date {
+    display: inline-block;
+    margin: 0 0 var(--space-3);
+    box-shadow: none;
+  }
+
+  .timeline-left .timeline-card,
+  .timeline-right .timeline-card {
+    text-align: left;
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .timeline-left .timeline-card::before,
+  .timeline-right .timeline-card::before {
+    right: auto;
+    left: -11px;
+    border-width: 11px 11px 11px 0;
+    border-color: transparent var(--color-border) transparent transparent;
+  }
+
+  .timeline-left .timeline-card::after,
+  .timeline-right .timeline-card::after {
+    right: auto;
+    left: -10px;
+    border-width: 10px 10px 10px 0;
+    border-color: transparent var(--color-surface) transparent transparent;
+  }
+}

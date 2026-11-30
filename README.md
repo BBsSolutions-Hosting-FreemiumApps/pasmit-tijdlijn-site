@@ -1,10 +1,10 @@
 # pasmit-tijdlijn-site
 
-Pasmit-klantkopie van de agency starter-template: Basis 0 (Figma tokens & content) + 3 varianten (Statisch/SSG, WordPress/CrocoBuilder, Framework) — altijd maximaal 1 variant live.
+Pasmit-klantkopie van de agency starter-template: Basis 0 (Figma tokens & content) + 3 varianten (Statisch/SSG, WordPress/CrocoBuilder, Framework) — altijd maximaal 1 variant live. De tijdlijn uit `plugin-pasmit-1` (Compact Timeline) is verwerkt als `timeline`-sectietype in Basis 0 en gerenderd in Variant A (zie `CHANGELOG.md`, 30-11-2026).
 
 ## Herkomst
 - Klantkopie van `agency-starter-4layers` (template-main 741d7b7, 30-11-2026, incl. t/m Ronde 22), aangemaakt door Vibe in opdracht van Ben TurnOK, volledig via GitHub API.
-- Wijzigingen t.o.v. de template: klantwaarden ingevuld (Pasmit, `www.pasmit.example` DNS-neutraal), `STATUS.md`/`CHANGELOG.md` gereset voor de klantkopie, org/repo-URL's in `docs/` doorgezet naar deze repo.
+- Wijzigingen t.o.v. de template: klantwaarden ingevuld (Pasmit, `www.pasmit.example` DNS-neutraal), `STATUS.md`/`CHANGELOG.md` gereset voor de klantkopie, org/repo-URL's in `docs/` doorgezet naar deze repo, en de tijdlijn-integratie.
 - De guard-regel voor de klantkopie (interne waarde als substring van een publieke waarde is geen lek) komt overeen met de eerdere klantkopies (BSsS-proef-final-4, oicoi-4layers).
 
 ## Aanlooproute

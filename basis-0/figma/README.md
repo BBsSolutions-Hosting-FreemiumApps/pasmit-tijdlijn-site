@@ -9,7 +9,7 @@ Deze map bewaart de ontwerpafspraken en bronlinks voor het Figma-bestand dat hoo
 
 ## Afspraken voor tokens en export
 - **Kleuren & typografie:** Gebruik vaste tokennamen die overeenkomen met `basis-0/tokens/tokens.json` (en via generatie met `tokens.css`).
-- **Componenten & secties:** Houd sectienamen herkenbaar ten opzichte van `basis-0/content/pages.json` — toegestane `sections[].type`-waarden zijn `hero`, `highlights`, `page-header` en `contact-block` (gezaghebbend vastgelegd in `basis-0/content/pages.schema.json`).
+- **Componenten & secties:** Houd sectienamen herkenbaar ten opzichte van `basis-0/content/pages.json` — toegestane `sections[].type`-waarden zijn `hero`, `highlights`, `page-header`, `contact-block` en `timeline` (gezaghebbend vastgelegd in `basis-0/content/pages.schema.json`).
 - **Beeldmateriaal:** Exporteer rasterbeelden (`PNG`/`WebP`) en iconen (`SVG`) pas definitief wanneer een variant (`Variant A`, `B` of `C`) daadwerkelijk wordt opgebouwd of bijgewerkt.
 
 ## Werkwijze bij wijzigingen

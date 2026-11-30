@@ -8,11 +8,15 @@ const NAV_FIELDS = ['label', 'slug'];
 const CTA_FIELDS = ['label', 'href'];
 const PAGE_FIELDS = ['id', 'slug', 'title', 'description', 'sections'];
 const ITEM_FIELDS = ['title', 'body'];
+// Timeline-items (sectietype "timeline") hebben eigen velden; media/link zijn same-origin
+// asset-/pagina-paden en worden hieronder met assertSafePath gevalideerd.
+const TIMELINE_ITEM_FIELDS = ['year', 'date', 'category', 'title', 'body', 'media', 'link'];
 const SECTION_FIELDS = {
   hero: ['type', 'heading', 'subheading', 'ctaKey'],
   highlights: ['type', 'heading', 'items'],
   'page-header': ['type', 'heading', 'subheading'],
   'contact-block': ['type', 'heading', 'body'],
+  timeline: ['type', 'heading', 'items'],
 };
 
 const pick = (obj, fields) => {
@@ -66,7 +70,18 @@ export function toPublicDto(source) {
     const page = pick(p, PAGE_FIELDS);
     page.sections = (p.sections ?? []).map((s) => {
       const out = pick(s, SECTION_FIELDS[s?.type] ?? ['type']);
-      if (Array.isArray(out.items)) out.items = out.items.map((i) => pick(i, ITEM_FIELDS));
+      if (Array.isArray(out.items)) {
+        const itemFields = s?.type === 'timeline' ? TIMELINE_ITEM_FIELDS : ITEM_FIELDS;
+        out.items = out.items.map((i) => {
+          const item = pick(i, itemFields);
+          // Same-origin-validatie voor timeline-media/-links (fail-fast, net als nav/cta/pagina-slugs)
+          if (s?.type === 'timeline') {
+            if ('media' in item) assertSafePath(item.media, `timeline-item.media (titel "${item.title ?? '?'}")`);
+            if ('link' in item) assertSafePath(item.link, `timeline-item.link (titel "${item.title ?? '?'}")`);
+          }
+          return item;
+        });
+      }
       return out;
     });
     return page;

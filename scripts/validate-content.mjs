@@ -83,8 +83,12 @@ if (isMain) {
     highlights: ['heading', 'items'],
     'page-header': ['heading', 'subheading'],
     'contact-block': ['heading', 'body'],
+    timeline: ['heading', 'items'],
   };
   const allowedSectionKeys = new Set(['type', 'heading', 'subheading', 'body', 'ctaKey', 'items']);
+  // Timeline-items: verplichte velden + same-origin media/link-paden (net als de allowlist in Variant A)
+  const timelineItemRequired = ['year', 'date', 'category', 'title', 'body'];
+  const timelineItemAllowed = new Set([...timelineItemRequired, 'media', 'link']);
   for (const p of pages.pages) {
     for (const f of ['id', 'slug', 'title', 'description', 'sections'])
       if (!(f in p)) fail(`pagina "${p.id ?? '?'}" : verplicht veld "${f}" ontbreekt`);
@@ -98,6 +102,18 @@ if (isMain) {
       for (const f of required[s.type]) if (!(f in s)) fail(`pagina "${p.id}": sectie "${s.type}" mist verplicht veld "${f}"`);
       for (const k of Object.keys(s)) if (!allowedSectionKeys.has(k)) fail(`pagina "${p.id}": sectie "${s.type}" heeft onbekend veld "${k}"`);
       if (s.ctaKey && !pages.cta[s.ctaKey]) fail(`pagina "${p.id}": ctaKey "${s.ctaKey}" bestaat niet in cta`);
+      if (s.type === 'timeline') {
+        if (!Array.isArray(s.items) || s.items.length < 1) fail(`pagina "${p.id}": timeline-sectie moet minimaal één item hebben`);
+        for (const it of s.items ?? []) {
+          for (const f of timelineItemRequired) if (!(f in it)) fail(`pagina "${p.id}": timeline-item mist verplicht veld "${f}"`);
+          for (const k of Object.keys(it)) if (!timelineItemAllowed.has(k)) fail(`pagina "${p.id}": timeline-item heeft onbekend veld "${k}"`);
+          for (const pad of ['media', 'link']) {
+            const v = it[pad];
+            if (v !== undefined && (typeof v !== 'string' || !v.startsWith('/') || v.startsWith('//') || v.includes('\\') || v.split('/').includes('..')))
+              fail(`pagina "${p.id}": timeline-item.${pad} "${String(v)}" is geen same-origin pad (begint met "/", geen "//", geen "..")`);
+          }
+        }
+      }
     }
   }
   pass(`sections[] gevalideerd (${allowedTypes.length} toegestane types: ${allowedTypes.join(', ')})`);

@@ -8,7 +8,7 @@
 // alles dáárboven worden hard geweigerd); pagina-slugs moeten "/" zijn of voldoen aan
 // ^/[a-z0-9-]+(/[a-z0-9-]+)*$ — anders fail-fast (geen path-traversal met "..").
 // De guard draait per pagina vóór schrijven — bij een intern lek faalt de build (exit 1).
-import { mkdirSync, readFileSync, writeFileSync, rmSync, copyFileSync, realpathSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, rmSync, copyFileSync, realpathSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve, relative, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toPublicDto } from './allowlist.mjs';
@@ -20,6 +20,40 @@ const repoRoot = resolve(variantRoot, '..');
 
 const sourcePath = join(here, '../../basis-0/content/pages.json');
 const tokensCssPath = join(here, '../../basis-0/tokens/tokens.css');
+
+// Statische media-assets (bijv. tijdlijn-afbeeldingen) — alleen uit de variant-eigen
+// public/-map, met een harde extensie-whitelist (.svg): elk ander bestand faalt de build,
+// zodat er nooit onverwachte bestandstypes meegaan naar dist/.
+const publicDir = join(variantRoot, 'public');
+const ASSET_EXT_RE = /\.svg$/i;
+
+// Kopieert public/ recursief naar de output-map; onbekende extensies → fail-fast.
+export function copyPublicAssets(outDir, assetsDir = publicDir) {
+  const copied = [];
+  const walk = (dir, rel = '') => {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return; // public/ hoeft niet te bestaan (lege variant)
+    }
+    for (const entry of entries) {
+      const relPath = rel ? `${rel}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) walk(join(dir, entry.name), relPath);
+      else if (entry.isFile()) {
+        if (!ASSET_EXT_RE.test(entry.name))
+          throw new Error(
+            `niet-whiteliste asset-extensie geweigerd: public/${relPath} — alleen .svg is toegestaan in public/ (pas de whitelist bewust aan als dit nodig is)`
+          );
+        mkdirSync(join(outDir, rel), { recursive: true });
+        copyFileSync(join(dir, entry.name), join(outDir, relPath));
+        copied.push(relPath);
+      }
+    }
+  };
+  walk(assetsDir);
+  return copied;
+}
 
 // Thematische Variant A-CSS (selectoren die var(--...) toepassen) — variant-eigen, staat NIET
 // in het gedeelde basis-0/tokens/tokens.css (dat bevat uitsluitend :root-variabelen).
@@ -67,7 +101,7 @@ export function assertSafeOutDir(outDir, src = sourcePath) {
   return out;
 }
 
-export function build({ outDir, sourcePath: src = sourcePath, production = false } = {}) {
+export function build({ outDir, sourcePath: src = sourcePath, production = false, publicDir: assetsDir = publicDir } = {}) {
   const source = JSON.parse(readFileSync(src, 'utf8'));
   const dto = toPublicDto(source); // fail-fast als de whitelist (incl. same-origin paden) geschonden is
   const out = assertSafeOutDir(outDir ?? join(variantRoot, 'dist'), src);
@@ -86,6 +120,8 @@ export function build({ outDir, sourcePath: src = sourcePath, production = false
   }
   copyFileSync(tokensCssPath, join(out, 'tokens.css'));
   copyFileSync(themeCssPath, join(out, 'theme.css'));
+  // Media-assets uit variant-a-static/public/ → dist/images (extensie-whitelist .svg)
+  copyPublicAssets(out, assetsDir);
   // Alleen de preview-build krijgt noindex op élke response (ook 404's/assets) via _headers;
   // de productie-build is indexeerbaar en schrijft géén _headers.
   if (!production)
